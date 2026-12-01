@@ -30,7 +30,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: configure
-          image: amazon/aws-cli:2.42.7
+          image: amazon/aws-cli:2.43.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
