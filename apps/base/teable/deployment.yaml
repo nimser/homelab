@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: teable
-          image: ghcr.io/teableio/teable:release.2026-12-11T10-10-44Z.4309
+          image: ghcr.io/teableio/teable:release.2026-12-12T13-09-16Z.4315
           ports:
             - containerPort: 3000
           env:
