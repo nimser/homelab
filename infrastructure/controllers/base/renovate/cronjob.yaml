@@ -16,7 +16,9 @@ spec:
         spec:
           containers:
             - name: renovate
-              image: renovate/renovate:latest
+              # Unpacking this image stalls the SSD shared with etcd; renovate.json limits its updates to one a week.
+              image: renovate/renovate:45.57.0@sha256:bd340e80c21aa82141ee3d6c5514ab161cb373caa92e38dde32cf4268a26a392
+              imagePullPolicy: IfNotPresent
               # Peaks near 900 MiB; a limit keeps it out of the Talos OOM controller's victim ranking.
               resources:
                 requests:
