@@ -11,6 +11,8 @@ spec:
   suspend: false
   jobTemplate:
     spec:
+      # Failed runs stay visible for 90 days.
+      ttlSecondsAfterFinished: 7776000
       backoffLimit: 1
       template:
         spec:
