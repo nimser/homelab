@@ -21,3 +21,7 @@ patches:
     target:
       kind: HelmRelease
       name: kube-prometheus-stack
+  - path: release-patch-alerts.yaml
+    target:
+      kind: HelmRelease
+      name: kube-prometheus-stack
