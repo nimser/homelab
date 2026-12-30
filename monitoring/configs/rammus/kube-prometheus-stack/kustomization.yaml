@@ -5,6 +5,7 @@ resources:
   - karma-node-exporter.yaml
   - grafana-credentials.sops.yaml
   - grafana-tls-cert-selfsign.sops.yaml
+  - teable-backup-alerts.yaml
 
 configMapGenerator:
   - name: grafana-homelab-overview
