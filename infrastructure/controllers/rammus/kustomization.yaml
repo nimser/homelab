@@ -4,6 +4,7 @@ namespace: infrastructure
 resources:
   - cert-manager
   - cloudnative-pg
+  - reloader
   - renovate
   - tailscale-operator
   - traefik

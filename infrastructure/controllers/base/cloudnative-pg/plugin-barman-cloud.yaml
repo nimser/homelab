@@ -18,3 +18,6 @@ spec:
         name: cloudnative-pg
         namespace: infrastructure
       interval: 12h
+  values:
+    commonAnnotations:
+      secret.reloader.stakater.com/reload: barman-cloud-server-tls,barman-cloud-client-tls
