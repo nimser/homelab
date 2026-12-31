@@ -99,6 +99,7 @@ Rust-based file storage service for backup targets.
 [Grafana](https://gfn.tn.example.com) provides a GitOps-managed **Homelab Overview**
 for rammus CPU, RAM, disk, pod health and restarts. Access requires Tailscale.
 See the [monitoring guide](docs/monitoring.md) for usage and configuration.
+See [notifications](docs/notifications.md) for what triggers an alert and when.
 
 ## Infrastructure
 
