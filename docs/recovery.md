@@ -61,6 +61,9 @@ the other.
 
 ## Restoring Postgres
 
+For Teable, use the tested script in [Restoring Teable's database](restore-teable.md).
+The manual procedure below is the generic one.
+
 Recovery bootstraps a **new** cluster from an object store; it never writes
 back into an existing one. Replace `teable`/`teable-db` as needed, and pick
 `offsite-store` or `rustfs-store` as the source.
@@ -211,5 +214,5 @@ to refresh a stale configuration without deleting credential Secrets.
 - **Attachment RPO is 24h**; PostgreSQL e2 lag is up to 5min plus upload time
   while archiving is healthy. The Karma mirror adds up to 5min plus transfer time.
 - **Karma's Teable database copy depends on e2** for new backups and WAL.
-- **No backup freshness notification is configured.** Check Barman status and
-  `teable-postgres-mirror` jobs until external alerting is implemented.
+- **Switching Teable to a restored database has never been rehearsed.** The weekly
+  drill covers the restore itself: see [Restoring Teable's database](restore-teable.md).
