@@ -71,7 +71,19 @@ spec:
                   rclone backend cleanup "dst:${OFFSITE_BUCKET}" -o max-age=7d
 
                   echo "offsite sync complete (marker: ${START})"
+                  # A failed ping must not fail the backup.
+                  for attempt in 1 2 3; do
+                    wget -q -T 10 -O /dev/null "${PING_URL:-}" && break
+                    echo "Healthchecks.io ping ${attempt} failed"
+                    sleep 5
+                  done
               env:
+                - name: PING_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-sync-healthchecks
+                      key: url
+                      optional: true
                 - name: BUCKETS
                   value: "attachments-public attachments-private"
                 - name: OFFSITE_BUCKET
